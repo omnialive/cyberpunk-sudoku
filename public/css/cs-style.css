@@ -1,0 +1,706 @@
+/**
+ * Cyberpunk Sudoku - Styles
+ * Neon-soaked, hacking console aesthetic
+ */
+
+:root {
+    --cs-bg-dark: #050612;
+    --cs-bg-panel: #0a0e27;
+    --cs-accent-cyan: #00d9ff;
+    --cs-accent-magenta: #ff006e;
+    --cs-accent-purple: #8b5cf6;
+    --cs-accent-green: #00ff9f;
+    --cs-text-primary: #e0e7ff;
+    --cs-text-secondary: #94a3b8;
+    --cs-border: #1e293b;
+    --cs-glow: 0 0 10px rgba(0, 255, 159, 0.5);
+    --cs-glow-strong: 0 0 20px rgba(0, 255, 159, 0.8);
+}
+
+/* Container */
+.cs-sudoku-game {
+    font-family: 'Orbitron', 'Rajdhani', sans-serif;
+    background: var(--cs-bg-dark);
+    color: var(--cs-text-primary);
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid var(--cs-accent-green);
+    box-shadow: var(--cs-glow);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cs-game-container {
+    position: relative;
+    min-height: 400px;
+}
+
+/* Start Menu */
+.cs-start-menu {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.cs-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--cs-accent-green);
+    text-shadow: var(--cs-glow-strong);
+    margin: 0 0 10px 0;
+    letter-spacing: 3px;
+    animation: cs-flicker 3s infinite;
+}
+
+.cs-subtitle {
+    font-size: 1rem;
+    color: var(--cs-accent-cyan);
+    margin: 0 0 30px 0;
+    letter-spacing: 2px;
+}
+
+.cs-difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.cs-difficulty-btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    border: 2px solid;
+    background: transparent;
+    color: var(--cs-text-primary);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cs-difficulty-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cs-difficulty-btn:hover::before {
+    left: 100%;
+}
+
+.cs-easy {
+    border-color: #4ade80;
+    color: #4ade80;
+}
+
+.cs-easy:hover {
+    background: rgba(74, 222, 128, 0.2);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+}
+
+.cs-medium {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.cs-medium:hover {
+    background: rgba(251, 191, 36, 0.2);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+}
+
+.cs-hard {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+.cs-hard:hover {
+    background: rgba(248, 113, 113, 0.2);
+    box-shadow: 0 0 15px rgba(248, 113, 113, 0.5);
+}
+
+.cs-expert {
+    border-color: #c084fc;
+    color: #c084fc;
+}
+
+.cs-expert:hover {
+    background: rgba(192, 132, 252, 0.2);
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+}
+
+/* Loading */
+.cs-loading {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 1.5rem;
+    color: var(--cs-accent-cyan);
+    animation: cs-pulse 1.5s infinite;
+}
+
+/* Game Header */
+.cs-game-header {
+    margin-bottom: 20px;
+}
+
+.cs-game-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.cs-info-item {
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-border);
+    padding: 10px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.cs-info-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--cs-text-secondary);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.cs-info-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cs-accent-green);
+}
+
+.cs-difficulty-easy { color: #4ade80; }
+.cs-difficulty-medium { color: #fbbf24; }
+.cs-difficulty-hard { color: #f87171; }
+.cs-difficulty-expert { color: #c084fc; }
+
+/* Game Board */
+.cs-game-board {
+    margin-bottom: 20px;
+}
+
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 1px;
+    background: var(--cs-accent-green);
+    padding: 2px;
+    border-radius: 4px;
+    box-shadow: var(--cs-glow);
+}
+
+.cs-cell {
+    aspect-ratio: 1;
+    background: var(--cs-bg-panel);
+    border: none;
+    color: var(--cs-text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-cell:hover:not(.cs-given) {
+    background: rgba(0, 255, 159, 0.1);
+}
+
+.cs-cell.cs-given {
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--cs-accent-cyan);
+    cursor: default;
+}
+
+.cs-cell.cs-selected {
+    background: rgba(0, 255, 159, 0.3) !important;
+    box-shadow: inset 0 0 10px rgba(0, 255, 159, 0.5);
+}
+
+.cs-cell.cs-highlight {
+    background: rgba(0, 255, 159, 0.1);
+}
+
+.cs-cell.cs-same-number {
+    background: rgba(0, 217, 255, 0.2);
+}
+
+.cs-cell.cs-border-right {
+    border-right: 2px solid var(--cs-accent-green);
+}
+
+.cs-cell.cs-border-bottom {
+    border-bottom: 2px solid var(--cs-accent-green);
+}
+
+.cs-cell-value {
+    font-size: 1.8rem;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.cs-cell-notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    font-size: 0.6rem;
+    color: var(--cs-text-secondary);
+    padding: 2px;
+}
+
+.cs-cell-notes span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes cs-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes cs-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes cs-glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes cs-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.cs-mistake-shake {
+    animation: cs-shake 0.3s;
+    background: rgba(255, 0, 110, 0.3) !important;
+}
+
+/* Controls */
+.cs-game-controls {
+    margin-top: 20px;
+}
+
+.cs-control-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cs-control-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-accent-green);
+    color: var(--cs-accent-green);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.cs-control-btn:hover {
+    background: rgba(0, 255, 159, 0.2);
+    box-shadow: 0 0 10px rgba(0, 255, 159, 0.3);
+}
+
+.cs-control-btn.active {
+    background: rgba(0, 255, 159, 0.3);
+    box-shadow: inset 0 0 10px rgba(0, 255, 159, 0.5);
+}
+
+.cs-control-btn span {
+    font-size: 1.2rem;
+    margin-right: 5px;
+}
+
+/* Number Pad */
+.cs-number-pad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.cs-number-btn {
+    aspect-ratio: 1;
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-accent-cyan);
+    color: var(--cs-accent-cyan);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.cs-number-btn:hover {
+    background: rgba(0, 217, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.cs-number-btn:active {
+    transform: scale(0.95);
+}
+
+.cs-erase-btn {
+    grid-column: span 5;
+    padding: 15px;
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-accent-magenta);
+    color: var(--cs-accent-magenta);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.cs-erase-btn:hover {
+    background: rgba(255, 0, 110, 0.2);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+}
+
+/* Overlays */
+.cs-game-over-overlay,
+.cs-completion-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 6, 18, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: cs-fade-in 0.3s;
+}
+
+@keyframes cs-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cs-game-over-content,
+.cs-completion-content {
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 500px;
+}
+
+.cs-glitch-text {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--cs-accent-magenta);
+    text-shadow:
+        2px 2px 0 var(--cs-accent-cyan),
+        -2px -2px 0 var(--cs-accent-green);
+    animation: cs-glitch 0.5s infinite;
+    margin-bottom: 20px;
+}
+
+.cs-game-over-message {
+    font-size: 1rem;
+    color: var(--cs-text-secondary);
+    margin-bottom: 30px;
+}
+
+.cs-completion-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cs-accent-green);
+    text-shadow: var(--cs-glow-strong);
+    margin-bottom: 30px;
+}
+
+.cs-completion-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.cs-stat {
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-border);
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.cs-stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--cs-text-secondary);
+    margin-bottom: 5px;
+}
+
+.cs-stat-value {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cs-accent-cyan);
+}
+
+.cs-final-score {
+    background: linear-gradient(135deg, rgba(0, 255, 159, 0.2), rgba(0, 217, 255, 0.2));
+    border: 2px solid var(--cs-accent-green);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.cs-score-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--cs-text-secondary);
+    margin-bottom: 10px;
+}
+
+.cs-score-value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--cs-accent-green);
+    text-shadow: var(--cs-glow-strong);
+}
+
+.cs-achievements {
+    margin-bottom: 30px;
+}
+
+.cs-achievement {
+    background: rgba(139, 92, 246, 0.2);
+    border: 1px solid var(--cs-accent-purple);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    color: var(--cs-accent-purple);
+}
+
+/* Initials Input */
+.cs-initials-input {
+    margin-bottom: 30px;
+}
+
+.cs-initials-label {
+    font-size: 0.9rem;
+    color: var(--cs-text-secondary);
+    margin-bottom: 15px;
+}
+
+.cs-initials-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cs-initial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.cs-initial-btn {
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-accent-cyan);
+    color: var(--cs-accent-cyan);
+    width: 40px;
+    height: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.cs-initial-btn:hover {
+    background: rgba(0, 217, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+.cs-initial-input {
+    width: 60px;
+    height: 80px;
+    background: var(--cs-bg-panel);
+    border: 2px solid var(--cs-accent-green);
+    color: var(--cs-accent-green);
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: var(--cs-glow);
+}
+
+.cs-initial-input:focus {
+    outline: none;
+    box-shadow: var(--cs-glow-strong);
+}
+
+/* Buttons */
+.cs-game-over-actions,
+.cs-completion-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.cs-btn {
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    border: 2px solid var(--cs-accent-green);
+    background: transparent;
+    color: var(--cs-accent-green);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+.cs-btn:hover {
+    background: rgba(0, 255, 159, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 159, 0.5);
+}
+
+/* Scoreboard */
+.cs-scoreboard {
+    margin-top: 30px;
+}
+
+.cs-scoreboard-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cs-accent-cyan);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.cs-scoreboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cs-scoreboard-table th {
+    background: var(--cs-bg-panel);
+    border: 1px solid var(--cs-border);
+    padding: 10px;
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--cs-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cs-scoreboard-table td {
+    background: rgba(10, 14, 39, 0.5);
+    border: 1px solid var(--cs-border);
+    padding: 12px 10px;
+    font-size: 0.9rem;
+}
+
+.cs-scoreboard-table tr:hover td {
+    background: rgba(0, 255, 159, 0.1);
+}
+
+.cs-rank {
+    font-weight: 700;
+    color: var(--cs-accent-green);
+}
+
+.cs-initials {
+    font-weight: 700;
+    color: var(--cs-accent-cyan);
+    font-size: 1.1rem;
+}
+
+.cs-score {
+    font-weight: 700;
+    color: var(--cs-text-primary);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cs-sudoku-game {
+        padding: 10px;
+    }
+
+    .cs-title {
+        font-size: 1.8rem;
+    }
+
+    .cs-cell {
+        font-size: 1.2rem;
+    }
+
+    .cs-cell-value {
+        font-size: 1.4rem;
+    }
+
+    .cs-game-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cs-control-buttons {
+        flex-direction: column;
+    }
+
+    .cs-number-pad {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cs-erase-btn {
+        grid-column: span 3;
+    }
+
+    .cs-completion-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-completion-actions {
+        flex-direction: column;
+    }
+
+    .cs-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .cs-cell-notes {
+        font-size: 0.5rem;
+    }
+
+    .cs-number-btn {
+        font-size: 1.2rem;
+    }
+}
